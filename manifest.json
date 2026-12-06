@@ -1,8 +1,16 @@
 {
   "manifest_version": 3,
   "name": "X Hide ⏸️ Users",
-  "version": "1.0.0",
-  "description": "x.comで表示名に⏸️が含まれるユーザーの投稿やアカウント表示を非表示にします。",
+  "version": "1.1.0",
+  "description": "x.comで表示名に⏸️が含まれるユーザーや指定した任意のユーザー・条件を非表示にします。",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "X Hide ⏸️ Users"
+  },
   "content_scripts": [
     {
       "matches": [

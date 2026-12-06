@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>X Hide ⏸️ Users</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>X 非表示フィルター</h1>
+    <label class="switch" title="全体の有効 / 無効">
+      <input type="checkbox" id="global-enabled" />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <form id="add-form" class="add-form">
+    <div class="form-row">
+      <select id="rule-type" aria-label="ルールの種類">
+        <option value="handle">ユーザーID (@なし可)</option>
+        <option value="name_text">表示名 (部分一致)</option>
+        <option value="name_regex">表示名 (正規表現)</option>
+      </select>
+      <input
+        type="text"
+        id="rule-pattern"
+        placeholder="例: username または 絵文字"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="btn-primary">追加</button>
+    </div>
+    <p id="form-error" class="form-error" hidden></p>
+  </form>
+
+  <section class="rules-section">
+    <div class="section-header">
+      <h2>登録ルール</h2>
+      <button type="button" id="reset-btn" class="btn-link">初期設定に戻す</button>
+    </div>
+    <ul id="rules-list" class="rules-list"></ul>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
